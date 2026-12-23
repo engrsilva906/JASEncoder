@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#12392d">
+<title>JAS Encoder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+<aside class="hero">
+ <a class="brand" href="#" data-view="login"><span class="mark">J</span>JAS <b>Encoder</b></a>
+ <div class="hero-copy"><small>WELCOME TO JAS ENCODER</small><h1>Your skills.<br><em>Your time.</em><br>Your progress.</h1><p>A focused space to practice, complete challenges, and track your progress—one step at a time.</p></div>
+ <div class="quote"><strong>“</strong><p>Great things are done by a series of small things brought together.</p><small>— Vincent van Gogh</small></div>
+ <div class="hero-foot">● &nbsp; A smarter way to stay productive</div>
+ <div class="orb one"></div><div class="orb two"></div>
+</aside>
+<main class="main">
+<header class="mobile-brand"><a class="brand" href="#" data-view="login"><span class="mark">J</span>JAS <b>Encoder</b></a></header>
+
+<section class="view active" id="login">
+ <div class="auth">
+  <small class="eyebrow">MEMBER ACCESS</small><h2>Welcome back</h2><p class="muted">Sign in to access your JAS Encoder account.</p>
+  <button class="social" id="googleBtn"><b class="google-g">G</b> Continue with Google</button>
+  <button class="social" id="facebookBtn"><b class="fb-g">f</b> Continue with Facebook</button>
+  <div class="or">OR CONTINUE WITH EMAIL</div>
+  <form id="loginForm">
+   <label for="loginEmail">Email address or username</label><input id="loginEmail" autocomplete="username" placeholder="Enter your email or username" required>
+   <div class="label-row"><label for="loginPassword">Password</label><button type="button" class="link-btn" data-action="forgot">Forgot password?</button></div>
+   <div class="pass"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" id="toggleLoginPass">Show</button></div>
+   <label class="check"><input type="checkbox" id="remember"> Remember me</label>
+   <button class="primary" type="submit">Sign in <span>→</span></button><p class="message" id="loginMsg" aria-live="polite"></p>
+  </form>
+  <p class="center muted small">Don't have an account? <button class="link-btn" data-view="register">Create an account</button></p>
+  <p class="legal">By continuing, you agree to our <button class="link-btn" data-action="terms">Terms of Service</button> and <button class="link-btn" data-action="privacy">Privacy Policy</button>.</p>
+ </div>
+</section>
+
+<section class="view" id="register">
+ <div class="auth">
+  <small class="eyebrow">JOIN THE COMMUNITY</small><h2>Create account</h2><p class="muted">Create your JAS Encoder member profile.</p>
+  <form id="registerForm">
+   <label for="regName">Full name</label><input id="regName" placeholder="Your full name" required>
+   <label for="regEmail">Email address</label><input id="regEmail" type="email" placeholder="you@example.com" required>
+   <label for="regPassword">Password</label><div class="pass"><input id="regPassword" type="password" minlength="8" placeholder="At least 8 characters" required><button type="button" id="toggleRegPass">Show</button></div>
+   <label for="regConfirm">Confirm password</label><input id="regConfirm" type="password" placeholder="Re-enter your password" required>
+   <button class="primary top-gap" type="submit">Create account <span>→</span></button><p class="message" id="regMsg" aria-live="polite"></p>
+  </form>
+  <p class="center muted small">Already registered? <button class="link-btn" data-view="login">Sign in</button></p>
+ </div>
+</section>
+
+<section class="view wide" id="forgot">
+ <div class="auth">
+  <small class="eyebrow">ACCOUNT RECOVERY</small><h2>Reset password</h2><p class="muted">Enter your email address. Password reset requires a configured email service.</p>
+  <form id="forgotForm"><label for="forgotEmail">Email address</label><input id="forgotEmail" type="email" placeholder="you@example.com" required><button class="primary top-gap" type="submit">Request reset link</button><p class="message" id="forgotMsg" aria-live="polite"></p></form>
+  <p class="center"><button class="link-btn" data-view="login">← Back to sign in</button></p>
+ </div>
+</section>
+
+<section class="view dashboard" id="dashboard">
+ <div class="dash-head"><div><small class="eyebrow">MEMBER DASHBOARD</small><h2>Welcome, <span id="memberName">Encoder</span>!</h2><p class="muted">Your practice progress at a glance.</p></div><button class="outline" id="logoutBtn">Log out</button></div>
+ <div class="balance"><div><small>DEMO EARNINGS BALANCE</small><strong id="balanceValue">₱0.00</strong><p>Practice counter only — no real funds are held.</p></div><div class="coin">₱</div></div>
+ <div class="stats"><div><small>Correct practice tasks</small><b id="taskCount">0</b></div><div><small>Reward per correct task</small><b>₱10.00</b></div></div>
+ <div class="panel">
+  <div class="panel-head"><div><small class="eyebrow">CONTINUOUS PRACTICE</small><h3>Typing challenge</h3></div><span class="ready">● Ready</span></div>
+  <p class="muted small">Type the characters exactly as shown. There is no cooldown between practice rounds.</p>
+  <div class="challenge" id="challenge">JAS7KQ</div>
+  <label for="answer">Your answer</label><input id="answer" autocomplete="off" placeholder="Type the characters here">
+  <button class="primary top-gap" id="checkAnswer">Check answer <span>→</span></button>
+  <p class="message" id="taskMsg" aria-live="polite">Practice challenges are generated locally in this demo.</p>
+ </div>
+ <div class="panel">
+  <small class="eyebrow">GCASH WITHDRAWAL</small><h3>Request a withdrawal</h3><p class="muted small">Minimum ₱300 · Maximum ₱100,000 per request.</p>
+  <form id="withdrawForm">
+   <label for="gcash">GCash mobile number</label><input id="gcash" inputmode="numeric" maxlength="11" placeholder="09XXXXXXXXX" required>
+   <label for="amount">Withdrawal amount (PHP)</label><input id="amount" type="number" min="300" max="100000" step="10" placeholder="Enter amount" required>
+   <button class="secondary top-gap" type="submit">Review withdrawal</button><p class="message" id="withdrawMsg" aria-live="polite"></p>
+  </form>
+ </div>
+ <div class="panel">
+  <div class="panel-head"><h3>Recent activity</h3><button class="link-btn" id="clearHistory">Clear history</button></div>
+  <div id="history" class="history">No activity yet.</div>
+ </div>
+</section>
+<footer>© <span id="year"></span> JAS Encoder · <button class="link-btn" data-action="help">Help</button></footer>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body></html>
